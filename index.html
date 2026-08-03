@@ -9,21 +9,20 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Pretendard Soft & High-Legibility Web Font -->
+    <!-- Pretendard Web Font -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 
     <style>
         * {
-            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
             box-sizing: border-box;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
             margin: 0;
             padding: 0;
-            background-color: #0f172a;
+            background-color: #f1f5f9;
             color: #1e293b;
             overflow: hidden;
             user-select: none;
@@ -34,7 +33,7 @@
             justify-content: center;
         }
 
-        /* 1920x1080 Fixed Canvas for DID Screen Scaling */
+        /* 1920x1080 Canvas Wrapper */
         #did-canvas {
             width: 1920px;
             height: 1080px;
@@ -43,15 +42,15 @@
             flex-direction: column;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         }
 
         /* Doctor Card Layout */
         .doctor-card {
             background: #ffffff;
-            border-radius: 20px;
+            border-radius: 18px;
             border: 1px solid #cbd5e1;
-            box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -60,7 +59,7 @@
             overflow: hidden;
         }
 
-        /* Custom Scrollbar for Admin Modal */
+        /* Custom Scrollbar for Modal */
         .custom-scrollbar::-webkit-scrollbar {
             width: 8px;
         }
@@ -81,34 +80,36 @@
 
     <div id="did-canvas">
         <!-- Header Bar -->
-        <header class="h-[100px] bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 text-white px-8 flex items-center justify-center border-b-[5px] border-amber-400 shadow-md flex-shrink-0 relative">
+        <header class="h-[90px] bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 text-white px-8 flex items-center justify-between border-b-4 border-amber-400 shadow-md flex-shrink-0 relative">
+            <div class="flex-1"></div>
             
-            <!-- Center: Title (Secret Admin Trigger - Click 5 times) -->
-            <div onclick="handleSecretTitleClick()" title="관리자 진입" class="cursor-pointer transition active:scale-95 select-none z-10 flex items-center h-full">
-                <h1 class="text-[44px] font-black tracking-wide leading-none text-white whitespace-nowrap drop-shadow-lg">광주자생한방병원 의료진 진료일정</h1>
+            <!-- Centered Header Title (Click 5 times for Secret Admin) -->
+            <div onclick="handleSecretTitleClick()" title="관리자 진입" class="cursor-pointer select-none text-center flex-1">
+                <h1 class="text-4xl font-black tracking-wider leading-none text-white whitespace-nowrap drop-shadow-sm">
+                    광주자생한방병원 의료진 진료일정
+                </h1>
             </div>
 
-            <!-- Right: Legend -->
-            <div class="absolute right-8 flex items-center gap-3 bg-white px-4 py-2 rounded-xl border border-slate-200/80 text-sm font-extrabold text-slate-800 shadow-sm z-20">
-                <span class="flex items-center gap-1.5"><span class="text-blue-600 text-[18px] leading-none">●</span> 진료</span>
-                <span class="flex items-center gap-1.5"><span class="text-rose-500 text-[18px] leading-none">★</span> 야간/연장진료</span>
-                <span class="flex items-center gap-1.5"><span class="text-emerald-500 text-[18px] leading-none">▲</span> 부분진료</span>
-                <span class="flex items-center gap-1.5 text-slate-500"><span class="text-slate-400 text-[18px] leading-none font-bold">-</span> 휴진</span>
+            <!-- Right Legend Box -->
+            <div class="flex-1 flex justify-end">
+                <div class="flex items-center gap-3 bg-white/95 px-4 py-2 rounded-xl border border-blue-200/80 text-xs font-bold text-slate-800 shadow-sm">
+                    <span class="flex items-center gap-1"><span class="text-blue-600 text-lg leading-none">●</span> 진료</span>
+                    <span class="flex items-center gap-1"><span class="text-rose-500 text-lg leading-none">★</span> 야간/연장진료</span>
+                    <span class="flex items-center gap-1"><span class="text-emerald-500 text-lg leading-none">▲</span> 부분진료</span>
+                    <span class="flex items-center gap-1 text-slate-400"><span class="text-slate-400 text-lg leading-none">-</span> 휴진</span>
+                </div>
             </div>
         </header>
 
         <!-- Main Content Area: 2 Rows x 5 Columns Grid -->
-        <main class="grid grid-cols-5 grid-rows-2 gap-3.5 p-4 flex-grow h-[calc(1080px-100px-45px)]">
-            <!-- Dynamic Doctor Cards Inserted Here via JavaScript -->
+        <main class="grid grid-cols-5 grid-rows-2 gap-3.5 p-4 flex-grow h-[calc(1080px-90px-35px)]">
+            <!-- Dynamic Doctor Cards Inserted Here -->
         </main>
 
         <!-- Bottom Footer Banner -->
-        <footer class="h-[45px] bg-slate-100 border-t border-slate-200/90 px-8 flex items-center justify-between text-base font-extrabold text-slate-700 flex-shrink-0">
-            <span class="flex items-center gap-2">
-                <i class="fa-solid fa-circle-info text-blue-600 text-lg"></i> 
-                진료시간표는 병원 사정에 따라 변경될 수 있습니다. 사전 예약 후 내원하시면 대기 시간을 줄이실 수 있습니다.
-            </span>
-            <span class="text-slate-900 font-black tracking-wide">문의전화: <span class="text-rose-600">1577-0007</span></span>
+        <footer class="h-[35px] bg-slate-100 border-t border-slate-200 px-8 flex items-center justify-between text-xs font-bold text-slate-600 flex-shrink-0">
+            <span><i class="fa-solid fa-circle-info text-blue-600 mr-1.5"></i> 진료시간표는 병원 사정에 따라 변경될 수 있습니다. 사전 예약 후 내원하시면 대기 시간을 줄이실 수 있습니다.</span>
+            <span class="font-black text-slate-700">문의전화: <strong class="text-rose-600 text-sm">1577-0007</strong></span>
         </footer>
     </div>
 
@@ -174,42 +175,37 @@
         </div>
     </div>
 
-    <!-- Custom Toast Message Notification -->
-    <div id="toastMessage" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-slate-900/90 text-white px-6 py-3 rounded-2xl shadow-2xl z-[70] hidden font-bold text-base flex items-center gap-2 border border-slate-700">
-        <i class="fa-solid fa-circle-check text-emerald-400 text-lg" id="toastIcon"></i>
-        <span id="toastText">처리되었습니다.</span>
-    </div>
-
     <script>
-        // Days definition
+        // Days definition (Mon to Sun: 7 Days)
         const days = [
             { key: 'mon', label: '월' },
             { key: 'tue', label: '화' },
             { key: 'wed', label: '수' },
             { key: 'thu', label: '목' },
             { key: 'fri', label: '금' },
-            { key: 'sat', label: '토' }
+            { key: 'sat', label: '토' },
+            { key: 'sun', label: '일' }
         ];
 
         // Default doctors list
         const defaultDoctors = [
-            { id: 1, name: "염승철", title: "병원장", dept: "한방침구의학과 전문의", photo: "images/doctor1.webp", schedule: { mon:['jinryo','jinryo'], tue:['jinryo','yagan'], wed:['jinryo','jinryo'], thu:['jinryo','jinryo'], fri:['jinryo','jinryo'], sat:['bubuon','hyujin'] } },
-            { id: 2, name: "김준수", title: "대표원장", dept: "한방재활의학과 전문의", photo: "images/doctor2.webp", schedule: { mon:['jinryo','jinryo'], tue:['jinryo','jinryo'], wed:['hyujin','jinryo'], thu:['jinryo','yagan'], fri:['jinryo','jinryo'], sat:['jinryo','hyujin'] } },
-            { id: 3, name: "장영우", title: "원장", dept: "한방이비인후피부과 전문의", photo: "images/doctor3.webp", schedule: { mon:['jinryo','yagan'], tue:['jinryo','jinryo'], wed:['jinryo','jinryo'], thu:['hyujin','hyujin'], fri:['jinryo','jinryo'], sat:['bubuon','hyujin'] } },
-            { id: 4, name: "이일석", title: "원장", dept: "한방내과 전문의", photo: "images/doctor4.webp", schedule: { mon:['jinryo','jinryo'], tue:['hyujin','jinryo'], wed:['jinryo','yagan'], thu:['jinryo','jinryo'], fri:['jinryo','jinryo'], sat:['jinryo','hyujin'] } },
-            { id: 5, name: "김동은", title: "원장", dept: "한방재활의학과 전문의", photo: "images/doctor5.webp", schedule: { mon:['jinryo','jinryo'], tue:['jinryo','jinryo'], wed:['jinryo','jinryo'], thu:['jinryo','yagan'], fri:['hyujin','jinryo'], sat:['bubuon','hyujin'] } },
-            { id: 6, name: "이동근", title: "원장", dept: "한방침구의학과 전문의", photo: "images/doctor6.webp", schedule: { mon:['jinryo','yagan'], tue:['jinryo','jinryo'], wed:['jinryo','jinryo'], thu:['jinryo','jinryo'], fri:['jinryo','hyujin'], sat:['jinryo','hyujin'] } },
-            { id: 7, name: "강경래", title: "원장", dept: "한방내과 전문의", photo: "images/doctor7.webp", schedule: { mon:['jinryo','jinryo'], tue:['jinryo','yagan'], wed:['hyujin','jinryo'], thu:['jinryo','jinryo'], fri:['jinryo','jinryo'], sat:['bubuon','hyujin'] } },
-            { id: 8, name: "이영식", title: "원장", dept: "한방신경정신과 전문의", photo: "images/doctor8.webp", schedule: { mon:['hyujin','jinryo'], tue:['jinryo','jinryo'], wed:['jinryo','yagan'], thu:['jinryo','jinryo'], fri:['jinryo','jinryo'], sat:['jinryo','hyujin'] } },
-            { id: 9, name: "박주헌", title: "원장", dept: "한방침구의학과 전문의", photo: "images/doctor9.webp", schedule: { mon:['jinryo','jinryo'], tue:['jinryo','jinryo'], wed:['jinryo','jinryo'], thu:['hyujin','yagan'], fri:['jinryo','jinryo'], sat:['bubuon','hyujin'] } },
-            { id: 10, name: "고민석", title: "원장", dept: "한방부인과 전문의", photo: "images/doctor10.webp", schedule: { mon:['jinryo','yagan'], tue:['jinryo','jinryo'], wed:['jinryo','jinryo'], thu:['jinryo','jinryo'], fri:['hyujin','jinryo'], sat:['jinryo','hyujin'] } }
+            { id: 1, name: "염승철", title: "병원장", dept: "한방침구의학과 전문의", photo: "images/doctor1.webp", schedule: { mon:['jinryo','jinryo'], tue:['jinryo','yagan'], wed:['jinryo','jinryo'], thu:['jinryo','jinryo'], fri:['jinryo','jinryo'], sat:['bubuon','hyujin'], sun:['hyujin','hyujin'] } },
+            { id: 2, name: "김준수", title: "대표원장", dept: "한방재활의학과 전문의", photo: "images/doctor2.webp", schedule: { mon:['jinryo','jinryo'], tue:['jinryo','jinryo'], wed:['hyujin','jinryo'], thu:['jinryo','yagan'], fri:['jinryo','jinryo'], sat:['jinryo','hyujin'], sun:['hyujin','hyujin'] } },
+            { id: 3, name: "장영우", title: "원장", dept: "한방이비인후피부과 전문의", photo: "images/doctor3.webp", schedule: { mon:['jinryo','yagan'], tue:['jinryo','jinryo'], wed:['jinryo','jinryo'], thu:['hyujin','hyujin'], fri:['jinryo','jinryo'], sat:['bubuon','hyujin'], sun:['hyujin','hyujin'] } },
+            { id: 4, name: "이일석", title: "원장", dept: "한방내과 전문의", photo: "images/doctor4.webp", schedule: { mon:['jinryo','jinryo'], tue:['hyujin','jinryo'], wed:['jinryo','yagan'], thu:['jinryo','jinryo'], fri:['jinryo','jinryo'], sat:['jinryo','hyujin'], sun:['hyujin','hyujin'] } },
+            { id: 5, name: "김동은", title: "원장", dept: "한방재활의학과 전문의", photo: "images/doctor5.webp", schedule: { mon:['jinryo','jinryo'], tue:['jinryo','jinryo'], wed:['jinryo','jinryo'], thu:['jinryo','yagan'], fri:['hyujin','jinryo'], sat:['bubuon','hyujin'], sun:['hyujin','hyujin'] } },
+            { id: 6, name: "이동근", title: "원장", dept: "한방침구의학과 전문의", photo: "images/doctor6.webp", schedule: { mon:['jinryo','yagan'], tue:['jinryo','jinryo'], wed:['jinryo','jinryo'], thu:['jinryo','jinryo'], fri:['jinryo','hyujin'], sat:['jinryo','hyujin'], sun:['hyujin','hyujin'] } },
+            { id: 7, name: "강경래", title: "원장", dept: "한방내과 전문의", photo: "images/doctor7.webp", schedule: { mon:['jinryo','jinryo'], tue:['jinryo','yagan'], wed:['hyujin','jinryo'], thu:['jinryo','jinryo'], fri:['jinryo','jinryo'], sat:['bubuon','hyujin'], sun:['hyujin','hyujin'] } },
+            { id: 8, name: "이영식", title: "원장", dept: "한방신경정신과 전문의", photo: "images/doctor8.webp", schedule: { mon:['hyujin','jinryo'], tue:['jinryo','jinryo'], wed:['jinryo','yagan'], thu:['jinryo','jinryo'], fri:['jinryo','jinryo'], sat:['jinryo','hyujin'], sun:['hyujin','hyujin'] } },
+            { id: 9, name: "박주헌", title: "원장", dept: "한방침구의학과 전문의", photo: "images/doctor9.webp", schedule: { mon:['jinryo','jinryo'], tue:['jinryo','jinryo'], wed:['jinryo','jinryo'], thu:['hyujin','yagan'], fri:['jinryo','jinryo'], sat:['bubuon','hyujin'], sun:['hyujin','hyujin'] } },
+            { id: 10, name: "고민석", title: "원장", dept: "한방부인과 전문의", photo: "images/doctor10.webp", schedule: { mon:['jinryo','yagan'], tue:['jinryo','jinryo'], wed:['jinryo','jinryo'], thu:['jinryo','jinryo'], fri:['hyujin','jinryo'], sat:['jinryo','hyujin'], sun:['hyujin','hyujin'] } }
         ];
 
         let doctors = [];
 
         function initData() {
             try {
-                const saved = localStorage.getItem('jaseng_did_doctors_v11');
+                const saved = localStorage.getItem('jaseng_did_doctors_v12');
                 if (saved) {
                     doctors = JSON.parse(saved);
                 } else {
@@ -220,34 +216,17 @@
             }
         }
 
-        function showToast(msg, isError = false) {
-            const toast = document.getElementById('toastMessage');
-            const toastText = document.getElementById('toastText');
-            const toastIcon = document.getElementById('toastIcon');
-
-            toastText.textContent = msg;
-            if (isError) {
-                toastIcon.className = 'fa-solid fa-circle-exclamation text-rose-400 text-lg';
-            } else {
-                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
-            }
-
-            toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3000);
-        }
-
+        // Clean flat colored status symbols
         function renderStatusBadge(status) {
             switch(status) {
                 case 'jinryo':
-                    return `<span class="text-blue-600 font-black text-2xl leading-none">●</span>`;
+                    return `<span class="text-blue-600 font-black text-xl leading-none">●</span>`;
                 case 'yagan':
-                    return `<span class="text-rose-500 font-black text-2xl leading-none">★</span>`;
+                    return `<span class="text-rose-500 font-black text-xl leading-none">★</span>`;
                 case 'bubuon':
-                    return `<span class="text-emerald-500 font-black text-2xl leading-none">▲</span>`;
+                    return `<span class="text-emerald-500 font-black text-xl leading-none">▲</span>`;
                 default:
-                    return `<span class="text-slate-400 font-black text-xl leading-none">-</span>`;
+                    return `<span class="text-slate-300 font-black text-lg leading-none">-</span>`;
             }
         }
 
@@ -262,37 +241,37 @@
                 const photoPath = doc.photo ? doc.photo : `images/doctor${doc.id}.webp`;
 
                 card.innerHTML = `
-                    <!-- Doctor Photo: Shifted 2 steps higher (-translate-y-4) -->
-                    <div class="w-full h-[215px] rounded-xl bg-slate-100 border border-slate-200/80 overflow-hidden flex items-center justify-center flex-shrink-0 shadow-inner">
+                    <!-- Doctor Photo: Raised Position (-translate-y-4) -->
+                    <div class="w-full h-[200px] rounded-xl bg-slate-100 border border-slate-200/80 overflow-hidden flex items-center justify-center flex-shrink-0 shadow-inner relative">
                         <img src="${photoPath}" 
                              onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'flex flex-col items-center justify-center text-slate-400 p-2 text-center\\'><i class=\\'fa-solid fa-user-doctor text-5xl mb-2 text-slate-300\\'></i><span class=\\'text-xs font-semibold\\'>사진 준비중</span></div>';" 
-                             class="w-full h-full object-cover object-top scale-110 -translate-y-4 origin-top">
+                             class="w-full h-full object-cover object-top scale-105 origin-top -translate-y-4">
                     </div>
 
-                    <!-- Doctor Info: Name (26px), Title & Dept tuned for zero right-clipping -->
-                    <div class="mt-2.5 mb-1.5 px-0.5 flex items-center justify-center gap-1 whitespace-nowrap overflow-hidden">
+                    <!-- Doctor Info: Name (26px), Title Badge & Dept Title -->
+                    <div class="mt-2 mb-1 px-0.5 flex items-center justify-center gap-1 whitespace-nowrap overflow-hidden">
                         <span class="text-[26px] font-black text-slate-900 leading-none tracking-tight flex-shrink-0">${doc.name}</span>
-                        <span class="text-[12px] font-black text-blue-900 bg-blue-100 px-1.5 py-0.5 rounded border border-blue-200 leading-tight flex-shrink-0">${doc.title}</span>
-                        <span class="text-[12.5px] font-extrabold text-slate-700 leading-none tracking-tighter flex-shrink-0">| ${doc.dept}</span>
+                        <span class="text-[12px] font-black text-blue-900 bg-blue-100 px-1 py-0.5 rounded border border-blue-200/80 leading-tight flex-shrink-0">${doc.title}</span>
+                        <span class="text-[12px] font-bold text-slate-700 leading-none tracking-tighter truncate">| ${doc.dept}</span>
                     </div>
 
-                    <!-- Schedule Matrix (Full Horizontal Width) -->
-                    <div class="bg-slate-50 rounded-xl px-1.5 py-2 mx-0 mb-0.5 border border-slate-200/80 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] flex-grow flex flex-col justify-center w-full">
+                    <!-- Schedule Matrix: Rounded Light Background (Full Width) -->
+                    <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/80 flex-grow flex flex-col justify-center w-full">
                         <table class="w-full h-full text-center border-collapse">
                             <thead>
                                 <tr class="border-b-2 border-slate-200/80">
-                                    <th class="pb-1.5 text-[14px] text-slate-500 font-extrabold w-10">구분</th>
-                                    ${days.map(d => `<th class="pb-1.5 text-base font-black text-slate-800 tracking-widest">${d.label}</th>`).join('')}
+                                    <th class="pb-1 text-xs text-slate-500 font-extrabold w-8">구분</th>
+                                    ${days.map(d => `<th class="pb-1 text-base font-black text-slate-800 ${d.key==='sun'?'text-rose-600':''}">${d.label}</th>`).join('')}
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100">
+                            <tbody class="divide-y divide-slate-200/60">
                                 <tr>
-                                    <td class="py-1.5 text-[14px] text-slate-700 font-black">오전</td>
-                                    ${days.map(d => `<td class="py-1.5">${renderStatusBadge(doc.schedule[d.key][0])}</td>`).join('')}
+                                    <td class="py-1.5 text-xs text-slate-700 font-black bg-slate-200/70 rounded">오전</td>
+                                    ${days.map(d => `<td class="py-1.5">${renderStatusBadge(doc.schedule[d.key]?doc.schedule[d.key][0]:'hyujin')}</td>`).join('')}
                                 </tr>
                                 <tr>
-                                    <td class="py-1.5 text-[14px] text-slate-700 font-black">오후</td>
-                                    ${days.map(d => `<td class="py-1.5">${renderStatusBadge(doc.schedule[d.key][1])}</td>`).join('')}
+                                    <td class="py-1.5 text-xs text-slate-700 font-black bg-slate-200/70 rounded">오후</td>
+                                    ${days.map(d => `<td class="py-1.5">${renderStatusBadge(doc.schedule[d.key]?doc.schedule[d.key][1]:'hyujin')}</td>`).join('')}
                                 </tr>
                             </tbody>
                         </table>
@@ -332,7 +311,7 @@
                             <thead>
                                 <tr class="bg-slate-200/70 text-slate-700">
                                     <th class="p-1.5">시간</th>
-                                    ${days.map(d => `<th class="p-1.5">${d.label}요일</th>`).join('')}
+                                    ${days.map(d => `<th class="p-1.5 ${d.key==='sun'?'text-rose-600 font-bold':''}">${d.label}요일</th>`).join('')}
                                 </tr>
                             </thead>
                             <tbody>
@@ -341,10 +320,10 @@
                                     ${days.map(d => `
                                         <td class="p-1">
                                             <select id="sel_${idx}_${d.key}_0" class="border rounded p-1 text-xs w-full bg-white font-medium">
-                                                <option value="jinryo" ${doc.schedule[d.key][0]==='jinryo'?'selected':''}>● 진료</option>
-                                                <option value="yagan" ${doc.schedule[d.key][0]==='yagan'?'selected':''}>★ 야간</option>
-                                                <option value="bubuon" ${doc.schedule[d.key][0]==='bubuon'?'selected':''}>▲ 부분</option>
-                                                <option value="hyujin" ${doc.schedule[d.key][0]==='hyujin'?'selected':''}>- 휴진</option>
+                                                <option value="jinryo" ${(doc.schedule[d.key]&&doc.schedule[d.key][0]==='jinryo')?'selected':''}>● 진료</option>
+                                                <option value="yagan" ${(doc.schedule[d.key]&&doc.schedule[d.key][0]==='yagan')?'selected':''}>★ 야간</option>
+                                                <option value="bubuon" ${(doc.schedule[d.key]&&doc.schedule[d.key][0]==='bubuon')?'selected':''}>▲ 부분</option>
+                                                <option value="hyujin" ${(!doc.schedule[d.key]||doc.schedule[d.key][0]==='hyujin')?'selected':''}>- 휴진</option>
                                             </select>
                                         </td>
                                     `).join('')}
@@ -354,10 +333,10 @@
                                     ${days.map(d => `
                                         <td class="p-1">
                                             <select id="sel_${idx}_${d.key}_1" class="border rounded p-1 text-xs w-full bg-white font-medium">
-                                                <option value="jinryo" ${doc.schedule[d.key][1]==='jinryo'?'selected':''}>● 진료</option>
-                                                <option value="yagan" ${doc.schedule[d.key][1]==='yagan'?'selected':''}>★ 야간</option>
-                                                <option value="bubuon" ${doc.schedule[d.key][1]==='bubuon'?'selected':''}>▲ 부분</option>
-                                                <option value="hyujin" ${doc.schedule[d.key][1]==='hyujin'?'selected':''}>- 휴진</option>
+                                                <option value="jinryo" ${(doc.schedule[d.key]&&doc.schedule[d.key][1]==='jinryo')?'selected':''}>● 진료</option>
+                                                <option value="yagan" ${(doc.schedule[d.key]&&doc.schedule[d.key][1]==='yagan')?'selected':''}>★ 야간</option>
+                                                <option value="bubuon" ${(doc.schedule[d.key]&&doc.schedule[d.key][1]==='bubuon')?'selected':''}>▲ 부분</option>
+                                                <option value="hyujin" ${(!doc.schedule[d.key]||doc.schedule[d.key][1]==='hyujin')?'selected':''}>- 휴진</option>
                                             </select>
                                         </td>
                                     `).join('')}
@@ -382,19 +361,21 @@
                 doc.title = document.getElementById(`doc_title_${idx}`).value;
                 doc.dept = document.getElementById(`doc_dept_${idx}`).value;
 
+                if (!doc.schedule) doc.schedule = {};
+
                 days.forEach(d => {
-                    doc.schedule[d.key][0] = document.getElementById(`sel_${idx}_${d.key}_0`).value;
-                    doc.schedule[d.key][1] = document.getElementById(`sel_${idx}_${d.key}_1`).value;
+                    const am = document.getElementById(`sel_${idx}_${d.key}_0`).value;
+                    const pm = document.getElementById(`sel_${idx}_${d.key}_1`).value;
+                    doc.schedule[d.key] = [am, pm];
                 });
             });
 
             try {
-                localStorage.setItem('jaseng_did_doctors_v11', JSON.stringify(doctors));
+                localStorage.setItem('jaseng_did_doctors_v12', JSON.stringify(doctors));
             } catch(e) { console.error(e); }
 
             renderDID();
             closeModal();
-            showToast("변경 사항이 저장되어 반영되었습니다.");
         }
 
         function showResetConfirm() {
@@ -408,17 +389,17 @@
         function executeResetDefaults() {
             doctors = JSON.parse(JSON.stringify(defaultDoctors));
             try {
-                localStorage.removeItem('jaseng_did_doctors_v11');
+                localStorage.removeItem('jaseng_did_doctors_v12');
             } catch(e) {}
             renderDID();
             closeResetConfirm();
             closeModal();
-            showToast("기본 설정을 성공적으로 복원했습니다.");
         }
 
+        // --- CSV EXPORT / IMPORT LOGIC ---
         function exportToCSV() {
             let csv = '\uFEFF'; // UTF-8 BOM
-            csv += "ID,성함,직책,진료과목,사진경로,월_오전,월_오후,화_오전,화_오후,수_오전,수_오후,목_오전,목_오후,금_오전,금_오후,토_오전,토_오후\n";
+            csv += "ID,성함,직책,진료과목,사진경로,월_오전,월_오후,화_오전,화_오후,수_오전,수_오후,목_오전,목_오후,금_오전,금_오후,토_오전,토_오후,일_오전,일_오후\n";
 
             doctors.forEach(doc => {
                 const row = [
@@ -427,12 +408,13 @@
                     `"${doc.title.replace(/"/g, '""')}"`,
                     `"${doc.dept.replace(/"/g, '""')}"`,
                     `"${doc.photo ? doc.photo : ''}"`,
-                    doc.schedule.mon[0], doc.schedule.mon[1],
-                    doc.schedule.tue[0], doc.schedule.tue[1],
-                    doc.schedule.wed[0], doc.schedule.wed[1],
-                    doc.schedule.thu[0], doc.schedule.thu[1],
-                    doc.schedule.fri[0], doc.schedule.fri[1],
-                    doc.schedule.sat[0], doc.schedule.sat[1]
+                    doc.schedule.mon ? doc.schedule.mon[0] : 'hyujin', doc.schedule.mon ? doc.schedule.mon[1] : 'hyujin',
+                    doc.schedule.tue ? doc.schedule.tue[0] : 'hyujin', doc.schedule.tue ? doc.schedule.tue[1] : 'hyujin',
+                    doc.schedule.wed ? doc.schedule.wed[0] : 'hyujin', doc.schedule.wed ? doc.schedule.wed[1] : 'hyujin',
+                    doc.schedule.thu ? doc.schedule.thu[0] : 'hyujin', doc.schedule.thu ? doc.schedule.thu[1] : 'hyujin',
+                    doc.schedule.fri ? doc.schedule.fri[0] : 'hyujin', doc.schedule.fri ? doc.schedule.fri[1] : 'hyujin',
+                    doc.schedule.sat ? doc.schedule.sat[0] : 'hyujin', doc.schedule.sat ? doc.schedule.sat[1] : 'hyujin',
+                    doc.schedule.sun ? doc.schedule.sun[0] : 'hyujin', doc.schedule.sun ? doc.schedule.sun[1] : 'hyujin'
                 ].join(",");
                 csv += row + "\n";
             });
@@ -445,7 +427,6 @@
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            showToast("CSV 파일 다운로드가 완료되었습니다.");
         }
 
         function importFromCSV(e) {
@@ -458,7 +439,7 @@
                     const text = event.target.result;
                     const lines = text.split(/\r\n|\n/).filter(line => line.trim() !== '');
                     if (lines.length <= 1) {
-                        showToast("CSV 파일 내용이 올바르지 않습니다.", true);
+                        alert("CSV 파일 내용이 올바르지 않습니다.");
                         return;
                     }
 
@@ -479,7 +460,8 @@
                                     wed: [clean[9], clean[10]],
                                     thu: [clean[11], clean[12]],
                                     fri: [clean[13], clean[14]],
-                                    sat: [clean[15], clean[16]]
+                                    sat: [clean[15], clean[16]],
+                                    sun: [clean[17] || 'hyujin', clean[18] || 'hyujin']
                                 }
                             });
                         }
@@ -488,41 +470,40 @@
                     if (newDoctors.length > 0) {
                         doctors = newDoctors;
                         try {
-                            localStorage.setItem('jaseng_did_doctors_v11', JSON.stringify(doctors));
+                            localStorage.setItem('jaseng_did_doctors_v12', JSON.stringify(doctors));
                         } catch(err) {}
                         renderDID();
                         openModal();
-                        showToast(`총 ${newDoctors.length}명의 데이터를 성공적으로 등록했습니다!`);
+                        alert(`총 ${newDoctors.length}명의 진료 데이터가 성공적으로 불러와졌습니다!`);
                     } else {
-                        showToast("CSV 열 형식이 맞지 않습니다.", true);
+                        alert("CSV 열 형식이 맞지 않습니다.");
                     }
                 } catch(err) {
-                    showToast("CSV 파일 오류: " + err.message, true);
+                    alert("CSV 파일을 읽는 중 오류가 발생했습니다: " + err.message);
                 }
                 e.target.value = '';
             };
             reader.readAsText(file, 'UTF-8');
         }
 
-        let secretClickCount = 0;
-        let secretClickTimer = null;
-
-        function handleSecretClick() {
-            secretClickCount++;
-            clearTimeout(secretClickTimer);
-            if (secretClickCount >= 5) {
+        // --- SECRET ADMIN TRIGGER LOGIC ---
+        let titleClickCount = 0;
+        let titleClickTimer = null;
+        
+        function handleSecretTitleClick() {
+            titleClickCount++;
+            clearTimeout(titleClickTimer);
+            if (titleClickCount >= 5) {
                 openModal();
-                secretClickCount = 0;
+                titleClickCount = 0;
             } else {
-                secretClickTimer = setTimeout(() => {
-                    secretClickCount = 0;
+                titleClickTimer = setTimeout(() => {
+                    titleClickCount = 0;
                 }, 1500);
             }
         }
-
-        // Assign both function names globally for fail-safe invocation
-        window.handleSecretTitleClick = handleSecretClick;
-        window.handleSecretLogoClick = handleSecretClick;
+        
+        window.handleSecretLogoClick = handleSecretTitleClick;
 
         // Keyboard Shortcut Listener (Press F10 OR Ctrl + Shift + E)
         window.addEventListener('keydown', function(e) {
@@ -531,11 +512,6 @@
                 openModal();
             }
         });
-
-        // Auto Refresh Every 2 Hours (Memory Leak Protection for 24/7 Display)
-        setInterval(() => {
-            window.location.reload();
-        }, 2 * 60 * 60 * 1000);
 
         // Auto scale to window size if viewport is resized
         function adjustScale() {
@@ -551,6 +527,11 @@
                 canvas.style.transform = 'none';
             }
         }
+
+        // Auto Refresh every 2 hours to keep memory fresh
+        setTimeout(() => {
+            window.location.reload();
+        }, 2 * 60 * 60 * 1000);
 
         window.addEventListener('resize', adjustScale);
 
